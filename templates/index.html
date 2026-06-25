@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ kos.name }} - Hunian Putri Kediri</title>
+    <meta name="description" content="{{ kos.description }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- Announcement Banner -->
+<div style="background-color: #B76E79; color: white; text-align: center; padding: 0.6rem 1rem; font-size: 0.88rem; font-weight: 500;">
+    🔔 Promo Khusus! Daftar sekarang & dapatkan GRATIS 1 bulan WiFi Premium! Hubungi kami sekarang. <span id="admin-banner-edit-hint" style="display: none; font-size: 0.75rem; text-decoration: underline; margin-left: 10px; cursor: pointer; color: white;">(Edit ✏️)</span>
+</div>
+
+<!-- Header / Navbar -->
+<header>
+    <nav class="navbar">
+        <a href="#" class="nav-brand">{{ kos.name }}</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#kamar">Kamar</a></li>
+            <li><a href="#fasilitas">Fasilitas</a></li>
+            <li><a href="#lokasi">Lokasi</a></li>
+            <li id="nav-portal-link" style="display:none;"><a href="#member-portal">Portal Saya</a></li>
+            <li id="logout-nav-item" style="display:none;"><a href="#" id="logout-btn">Keluar</a></li>
+            <li><a href="#kontak" class="nav-btn" id="login-nav-btn">🔑 Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-text">
+            <h1>{{ kos.name }}</h1>
+            <p class="subtitle">{{ kos.tagline }}</p>
+            <p>{{ kos.description }}</p>
+            <div class="hero-cta">
+                <a href="#kamar" class="btn btn-primary">🌸 Lihat Kamar Tersedia</a>
+                <a href="https://wa.me/{{ kos.contact.whatsapp }}?text=Halo%2C%20saya%20tertarik%20dengan%20Kos%20Putri%20Griya%20Ayu.%20Apakah%20masih%20ada%20kamar%20kosong%3F" target="_blank" class="btn btn-secondary">💬 WhatsApp Langsung</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&q=80&w=800" alt="Kos Putri Griya Ayu - Kamar Modern" loading="lazy" />
+        </div>
+    </div>
+</section>
+
+<!-- Quick Stats -->
+<section class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-icon">🏠</div>
+            <div class="stat-info">
+                <div class="stat-val">{{ kos.rooms.total }} Unit</div>
+                <div class="stat-lbl">Total Kamar</div>
+                <div class="stat-desc">Kapasitas hunian keseluruhan</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+                <div class="stat-val" id="stat-avail-val">{{ kos.rooms.available }} Tersedia</div>
+                <div class="stat-lbl">Kamar Kosong</div>
+                <div class="stat-desc">Siap dihuni sekarang</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">📍</div>
+            <div class="stat-info">
+                <div class="stat-val">{{ kos.location.district }}</div>
+                <div class="stat-lbl">Lokasi Strategis</div>
+                <div class="stat-desc">{{ kos.location.city }}, {{ kos.location.province }}</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Kamar Section -->
+<section class="section" id="kamar">
+    <div class="section-header">
+        <h2>Pilihan Kamar</h2>
+        <p>Dua tipe kamar dengan fasilitas lengkap sesuai kebutuhan dan budget Anda.</p>
+    </div>
+    <div class="pricing-grid">
+        {% for room in room_types %}
+        <div class="pricing-card">
+            <div class="card-img-wrapper">
+                <img src="{{ room.image_url }}" alt="{{ room.name }}" loading="lazy" />
+                <span class="card-tag">{{ room.status }}</span>
+            </div>
+            <div class="card-content">
+                <div class="card-title">{{ room.name }}</div>
+                <div class="card-price">
+                    <span class="amount" id="amount-{{ room.id }}">{{ room.price_formatted }}</span>
+                    <span class="period">/bulan</span>
+                </div>
+                <div class="card-facilities-title">Fasilitas Termasuk:</div>
+                <ul class="facility-list">
+                    {% for facility in room.facilities %}
+                    <li>{{ facility }}</li>
+                    {% endfor %}
+                </ul>
+                <button class="btn btn-primary card-btn booking-trigger"
+                    data-type="{{ room.name }}"
+                    data-price="{{ room.price_formatted }}">
+                    🌸 Pesan Kamar Ini
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Fasilitas & Lokasi Section -->
+<section class="info-section" id="fasilitas">
+    <div class="info-container">
+        <div class="address-box" id="lokasi">
+            <h3>📍 Lokasi Kami</h3>
+            <div class="location-card">
+                <p><strong>{{ kos.location.full_address }}</strong></p>
+                <p style="font-size:0.9rem; opacity:0.7;">Strategis dekat kampus, pusat kota, dan fasilitas umum Kota Kediri.</p>
+            </div>
+            <div class="gmaps-placeholder" id="map-simulator">
+                <div class="map-icon">🗺️</div>
+                <p style="font-weight:600; margin-bottom:0.4rem;">Klik untuk Buka Google Maps</p>
+                <p style="font-size:0.85rem; opacity:0.7;">Lihat rute dan petunjuk arah ke lokasi kos</p>
+            </div>
+        </div>
+        <div class="inclusions-box">
+            <h3>✅ Sudah Termasuk</h3>
+            <div class="inclusion-grid">
+                {% for item in kos.rooms.inclusions %}
+                <div class="inc-card">✔ {{ item }}</div>
+                {% endfor %}
+            </div>
+            <div class="note-card">
+                <span class="note-icon">⚡</span>
+                <span>{{ kos.rooms.note }}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Kontak Section -->
+<section class="section" id="kontak" style="text-align:center;">
+    <div class="section-header">
+        <h2>Hubungi Kami</h2>
+        <p>Tertarik? Hubungi kami sekarang untuk info lebih lanjut atau jadwalkan survei kamar.</p>
+    </div>
+    <div style="display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;">
+        <a href="https://wa.me/{{ kos.contact.whatsapp }}?text=Halo%2C%20saya%20ingin%20tanya%20tentang%20Kos%20Putri%20Griya%20Ayu."
+           target="_blank" class="btn btn-primary social-trigger"
+           data-platform="WhatsApp" data-handle="{{ kos.contact.whatsapp_formatted }}">
+            💬 WhatsApp: {{ kos.contact.whatsapp_formatted }}
+        </a>
+        <a href="https://instagram.com/{{ kos.contact.instagram }}"
+           target="_blank" class="btn btn-secondary social-trigger"
+           data-platform="Instagram" data-handle="{{ kos.contact.instagram }}">
+            📸 @{{ kos.contact.instagram }}
+        </a>
+    </div>
+</section>
+
+<!-- Member Portal (tersembunyi sampai login) -->
+<section id="member-portal" style="display:none; background:var(--color-soft-pink-light); padding:3rem 2rem; border-top:2px solid var(--color-soft-pink);">
+    <div style="max-width:900px; margin:0 auto;">
+        <div style="background:white; border-radius:16px; padding:2rem; border:1px solid var(--color-soft-pink); margin-bottom:2rem;">
+            <h2 id="portal-welcome-text" style="color:var(--color-rose-gold-dark); margin-bottom:0.25rem;">Selamat Datang!</h2>
+            <p id="portal-email-text" style="opacity:0.6; font-size:0.9rem;"></p>
+            <span id="portal-role-badge" style="display:inline-block; background:var(--color-soft-pink); color:var(--color-rose-gold-dark); padding:0.25rem 0.75rem; border-radius:99px; font-size:0.78rem; font-weight:700; margin-top:0.5rem;"></span>
+            <button id="portal-logout-btn" class="btn btn-secondary" style="float:right; padding:0.4rem 1rem; font-size:0.85rem;">Keluar</button>
+        </div>
+
+        <!-- Tenant Dashboard -->
+        <div id="tenant-dashboard" style="display:none;">
+            <h3 style="color:var(--color-rose-gold-dark); margin-bottom:1rem;">📋 Rencana Survei Saya</h3>
+            <div style="background:white; border-radius:12px; padding:1.5rem; border:1px solid var(--color-soft-pink); margin-bottom:1rem;">
+                <p style="font-size:0.9rem; margin-bottom:0.5rem;">Status Permintaan Survei:</p>
+                <span id="booking-status-tag" style="background:#fef3c7; color:#92400e; padding:0.3rem 0.8rem; border-radius:99px; font-size:0.82rem; font-weight:600;">Menunggu Konfirmasi</span>
+                <p style="margin-top:1rem; font-size:0.9rem;">Kamar yang diminati: <strong id="target-room-text">Tipe Kamar 2 (AC)</strong></p>
+            </div>
+            <textarea id="tenant-notes" placeholder="Tulis catatan rencana survei Anda di sini..." style="width:100%; height:120px; border:1px solid var(--color-soft-pink); border-radius:8px; padding:0.75rem; font-family:inherit; resize:vertical; margin-bottom:0.75rem;"></textarea>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <button id="save-notes-btn" class="btn btn-primary" style="padding:0.6rem 1.25rem;">💾 Simpan Catatan</button>
+                <button id="sim-approve-survey" class="btn btn-secondary" style="padding:0.6rem 1.25rem;">✅ Sim: Setujui Survei</button>
+                <button id="wa-host-direct" class="btn btn-secondary" style="padding:0.6rem 1.25rem;">💬 WA ke Pemilik</button>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" style="display:none;">
+            <h3 style="color:var(--color-rose-gold-dark); margin-bottom:1rem;">⚙️ Panel Kontrol Admin</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                <div style="background:white; border-radius:12px; padding:1.25rem; border:1px solid var(--color-soft-pink);">
+                    <p style="font-weight:600; margin-bottom:0.75rem;">Kamar Tersedia</p>
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <button id="admin-dec-rooms" class="btn btn-secondary" style="padding:0.3rem 0.75rem;">−</button>
+                        <span id="stat-avail-admin" style="font-size:1.5rem; font-weight:700; color:var(--color-rose-gold);">3</span>
+                        <button id="admin-inc-rooms" class="btn btn-secondary" style="padding:0.3rem 0.75rem;">+</button>
+                    </div>
+                    <button id="sim-change-avail" class="btn btn-primary" style="margin-top:0.75rem; padding:0.4rem 1rem; font-size:0.85rem; width:100%;">Simulasi Ubah</button>
+                </div>
+                <div style="background:white; border-radius:12px; padding:1.25rem; border:1px solid var(--color-soft-pink);">
+                    <p style="font-weight:600; margin-bottom:0.75rem;">Tarif Kamar</p>
+                    <p id="adm-rate1-text" style="font-size:0.85rem; margin-bottom:0.5rem;">Tarif Non-AC: Rp 700.000</p>
+                    <div style="display:flex; gap:0.5rem; margin-bottom:0.5rem;">
+                        <button id="adm-dec-price1" class="btn btn-secondary" style="padding:0.25rem 0.6rem; font-size:0.8rem;">− Non-AC</button>
+                        <button id="adm-inc-price1" class="btn btn-primary" style="padding:0.25rem 0.6rem; font-size:0.8rem;">+ Non-AC</button>
+                    </div>
+                    <p id="adm-rate2-text" style="font-size:0.85rem; margin-bottom:0.5rem;">Tarif AC: Rp 800.000</p>
+                    <div style="display:flex; gap:0.5rem;">
+                        <button id="adm-dec-price2" class="btn btn-secondary" style="padding:0.25rem 0.6rem; font-size:0.8rem;">− AC</button>
+                        <button id="adm-inc-price2" class="btn btn-primary" style="padding:0.25rem 0.6rem; font-size:0.8rem;">+ AC</button>
+                    </div>
+                </div>
+            </div>
+            <div style="background:#1e1e2e; border-radius:12px; padding:1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                    <span style="color:#cdd6f4; font-size:0.85rem; font-weight:600;">System Console</span>
+                    <button id="clear-admin-logs" style="background:none; border:1px solid #45475a; color:#cdd6f4; border-radius:4px; padding:0.2rem 0.5rem; cursor:pointer; font-size:0.75rem;">Clear</button>
+                </div>
+                <div id="admin-log-console" style="color:#a6e3a1; font-size:0.78rem; font-family:monospace; height:120px; overflow-y:auto; line-height:1.6;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h3>🌸 {{ kos.name }}</h3>
+            <p>{{ kos.tagline }}. Berlokasi di {{ kos.location.city }}, {{ kos.location.province }}.</p>
+        </div>
+        <div class="footer-socials">
+            <h4>Hubungi Kami</h4>
+            <div class="social-links-grid">
+                <a href="https://wa.me/{{ kos.contact.whatsapp }}" target="_blank" class="social-btn wa-btn social-trigger"
+                   data-platform="WhatsApp" data-handle="{{ kos.contact.whatsapp_formatted }}">
+                    💬 WhatsApp
+                </a>
+                <a href="https://instagram.com/{{ kos.contact.instagram }}" target="_blank" class="social-btn social-trigger"
+                   data-platform="Instagram" data-handle="{{ kos.contact.instagram }}">
+                    📸 Instagram
+                </a>
+                <a href="https://tiktok.com/@{{ kos.contact.tiktok }}" target="_blank" class="social-btn social-trigger"
+                   data-platform="TikTok" data-handle="{{ kos.contact.tiktok }}">
+                    🎵 TikTok
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 {{ kos.name }}, {{ kos.location.city }}. Semua hak dilindungi.</p>
+    </div>
+</footer>
+
+<!-- Login Modal -->
+<div id="login-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+    <div style="background:white; border-radius:16px; padding:2rem; width:100%; max-width:380px; margin:1rem; box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <h3 style="color:var(--color-rose-gold-dark);">🔑 Login Portal</h3>
+            <button id="close-modal-btn" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:#999;">×</button>
+        </div>
+        <div id="login-error-alert" style="display:none; background:#fee2e2; color:#991b1b; padding:0.75rem; border-radius:8px; margin-bottom:1rem; font-size:0.9rem;">
+            Username atau PIN salah. Coba lagi.
+        </div>
+        <form id="login-form">
+            <div style="margin-bottom:1rem;">
+                <label style="display:block; font-size:0.9rem; font-weight:600; margin-bottom:0.4rem; color:var(--color-charcoal);">Username</label>
+                <input id="login-username" type="text" placeholder="Masukkan username..." style="width:100%; padding:0.75rem; border:1px solid var(--color-soft-pink); border-radius:8px; font-family:inherit; font-size:0.95rem;">
+            </div>
+            <div style="margin-bottom:1.5rem;">
+                <label style="display:block; font-size:0.9rem; font-weight:600; margin-bottom:0.4rem; color:var(--color-charcoal);">PIN</label>
+                <input id="login-pin" type="password" placeholder="Masukkan PIN..." style="width:100%; padding:0.75rem; border:1px solid var(--color-soft-pink); border-radius:8px; font-family:inherit; font-size:0.95rem;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Masuk</button>
+        </form>
+        <div style="margin-top:1rem; padding:0.75rem; background:var(--color-soft-pink-light); border-radius:8px; font-size:0.78rem; color:var(--color-rose-gold-dark);">
+            <strong>Demo:</strong> Admin → username: <code>admin</code> / PIN: <code>9999</code><br>
+            Pencari → username: <code>salsabila</code> / PIN: <code>1234</code>
+        </div>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
